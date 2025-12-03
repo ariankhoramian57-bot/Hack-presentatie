@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>!! Systeemwaarschuwing !!</title>
+  <style>
+    :root{--bg:#0b0b0f;--accent:#ff3b30;--muted:#9aa3b2}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:radial-gradient(ellipse at center,#0f1220 0%, #06060a 60%);color:#e6eef6;display:flex;align-items:center;justify-content:center}
+    .container{max-width:900px;padding:22px;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.7);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .header{display:flex;gap:12px;align-items:center}
+    .icon{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9747);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(255,59,48,0.12);font-weight:700}
+    .icon span{font-size:26px}
+    h1{margin:0;font-size:22px;letter-spacing:0.4px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .notice{margin-top:12px;padding:12px;border-radius:8px;background:#ffefef;color:#7a0000;font-weight:700;font-size:15px}
+    .notice small{display:block;font-weight:400;color:#5a1a1a;margin-top:6px}
+
+    .glitch{margin-top:18px;padding:18px;border-radius:8px;background:rgba(255,255,255,0.02);font-family:monospace;position:relative;overflow:hidden}
+    .big{font-size:18px;color:#fff;margin:0 0 8px}
+    .small{font-size:13px;color:var(--muted);margin:0}
+    .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    button{appearance:none;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+    .btn-ok{background:linear-gradient(180deg,#11c26d,#0da85a);color:white}
+    .btn-prank{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .disclaimer{margin-top:14px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);color:#ffdede;font-size:13px}
+    .disclaimer b{color:#ffb4b4}
+
+    footer{margin-top:14px;font-size:12px;color:var(--muted);text-align:right}
+    .type {display:inline-block;white-space:pre-wrap;}
+
+    @media (max-width:520px){
+      .container{margin:12px}
+      h1{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="header">
+      <div class="icon"><span>!</span></div>
+      <div>
+        <h1>Beveiligingswaarschuwing: Onbekende activiteit gedetecteerd</h1>
+        <p class="lead">Systeemintegriteit is mogelijk aangetast. Volg de aanwijzingen hieronder.</p>
+      </div>
+    </div>
+
+    
+
+    <div class="glitch" aria-live="polite">
+      <p class="big">Status: <span class="type" id="typeArea"></span></p>
+      <p class="small">Detectie: meervoudige inlogpogingen • netwerkafwijkingen • verdachte processen</p>
+
+      <div class="actions">
+        <button class="btn-ok" id="btnOk">OK, ik snap het</button>
+        <button class="btn-prank" id="btnReveal">Toon disclaimer</button>
+        
+      </div>
+
+      <div class="disclaimer" id="disclaimer" style="display:none;">
+        <b>LET OP:</b> Dit is GEEN echt hackscherm. Gebruik dit niet om mensen te laten denken dat ze gehackt zijn.
+      </div>
+    </div>
+
+    <footer>Voor presentatie: host dit bestand op GitHub Pages of Netlify om het via een link te openen.</footer>
+  </div>
+
+  <script>
+    // Typing animation (veilig, geen data verzamelen)
+    const texts = [
+      'Systeemcompromis: actief',
+      'Rootkit-achtige activiteit gedetecteerd',
+      'Verbinding: ongeautoriseerd apparaat gedetecteerd',
+      'Toegang vereist: wachtwoord reset aanbevolen'
+    ];
+
+    let i = 0, j = 0, forward = true;
+    const area = document.getElementById('typeArea');
+
+    function tick(){
+      const full = texts[i];
+      if(forward){
+        j++;
+        area.textContent = full.slice(0,j);
+        if(j === full.length){ forward = false; setTimeout(tick,900); return; }
+      } else {
+        j--;
+        area.textContent = full.slice(0,j);
+        if(j === 0){ forward = true; i = (i+1) % texts.length; }
+      }
+      setTimeout(tick, 80 + Math.random()*60);
+    }
+    tick();
+
+    // Buttons
+    document.getElementById('btnOk').addEventListener('click', ()=>{
+      alert('Dit is een nep-melding voor demonstratiedoeleinden. Verlaat de pagina als je klaar bent.');
+    });
+    document.getElementById('btnReveal').addEventListener('click', ()=>{
+      const d = document.getElementById('disclaimer');
+      d.style.display = d.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Fullscreen (browsers require a user gesture)
+    document.getElementById('btnFullscreen').addEventListener('click', ()=>{
+      const elem = document.documentElement;
+      if(elem.requestFullscreen){ elem.requestFullscreen(); }
+      else if(elem.webkitRequestFullscreen){ elem.webkitRequestFullscreen(); }
+    });
+
+    // Veiligheidsmaatregel: geen formulieren, geen externe requests, geen data opslag
+  </script>
+</body>
+</html>
